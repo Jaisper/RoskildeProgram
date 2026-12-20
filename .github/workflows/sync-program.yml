@@ -1,30 +1,20 @@
-name: Roskilde 2027 – programopdatering
-on:
-  # Midlertidigt manuel kørsel: Roskildes website svarer HTTP 403 fra GitHub Actions.
-  # Genaktiver schedule, når en verificeret, tilladt datakilde er etableret.
+name: Live
+on: 
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
-  contents: write
-concurrency:
-  group: roskilde-2027-program
-  cancel-in-progress: false
+  contents: read
 jobs:
-  sync:
+  test:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
         with:
-          node-version: '22'
-      - run: npm test
-      - run: npm run sync
-      - run: npm test
-      - name: Commit data hvis ændret
-        run: |
-          if git diff --quiet -- data/2027/lineup.json; then echo 'Ingen ændringer'; exit 0; fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add data/2027/lineup.json
-          git commit -m 'Opdater Roskilde Festival 2027-program'
-          git push
+          node-version: '24'
+      - run: |
+          for p in sitemap.xml program program/musik/billie-eilish; do
+            curl -fsS "https://www.roskilde-festival.dk/$p" -o /tmp/page
+            node -e 'let s=require("fs").readFileSync("/tmp/page","utf8");console.log(s.slice(0,160),s.match(/<script[^>]{0,150}>/g)?.slice(-6),s.match(/\/program\/musik\/[^"< ?]+/g)?.slice(0,50)); for(let m of s.matchAll(/Billie Eilish|Orange Scene/g))console.log(s.slice(m.index-130,m.index+240))' | head -c 7000
+          done

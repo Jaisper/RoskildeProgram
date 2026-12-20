@@ -11,8 +11,3 @@ jobs:
         with:
           node-version: '24'
       - run: npm test
-      - run: |
-          base=https://www.roskilde-festival.dk
-          curl -fsS "$base/robots.txt"
-          git ls-files
-          git rev-parse HEAD^{tree}
