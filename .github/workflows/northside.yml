@@ -16,6 +16,8 @@ jobs:
           node-version: '24'
       - run: npm ci --ignore-scripts
       - run: |
-          curl -fsS https://www.tinderbox.dk/robots.txt | head -c 900
-          curl -fsS https://www.northside.dk/da/acts/phoebe-bridgers -o page
-          node -e 'let s=require("fs").readFileSync("page","utf8"),a=JSON.parse(s.split("id=\"__NUXT_DATA__\">")[1].split("</script>")[0]);console.log(a.slice(115,130).map(x=>JSON.stringify(x).slice(0,200)))'
+          for p in artister/ artister/robbie-williams-2/; do
+            curl -fsS "https://www.tinderbox.dk/$p" -o page
+            node -e 'let s=require("fs").readFileSync("page","utf8");console.log([...new Set(s.match(/\/artister\/[a-z0-9-]+\//g))]);for(let m of s.matchAll(/Torsdag|<h1/g))console.log(s.slice(m.index-200,m.index+250))' | head -c 2600
+            sleep 11
+          done
