@@ -1,15 +1,121 @@
-import {readFile,writeFile,mkdir} from 'node:fs/promises';import {dirname} from 'node:path';
-import {execFile} from 'node:child_process';
-import {promisify} from 'node:util';
-const execFileAsync=promisify(execFile);
-const YEAR=2027,SOURCE='https://www.roskilde-festival.dk/program',DATA='data/2027/lineup.json',OVERRIDES='overrides/2027.json';
-const MONTHS={januar:1,februar:2,marts:3,april:4,maj:5,juni:6,juli:7,august:8,september:9,oktober:10,november:11,december:12},STAGES=['Orange Scene','Arena','Apollo','Avalon','Gloria','Eos','Gaia','Platform','Countdown','Rising'];
-const decode=s=>String(s).replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>');
-const plain=s=>decode(String(s).replace(/<script\b[\s\S]*?<\/script>/gi,' ').replace(/<style\b[\s\S]*?<\/style>/gi,' ').replace(/<[^>]*>/g,' ')).replace(/\s+/g,' ').trim();
-const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-async function page(url){const {stdout}=await execFileAsync('curl',['--fail','--location','--silent','--show-error','--max-time','25','--user-agent','Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36','--header','Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8','--header','Accept-Language: da-DK,da;q=0.9,en;q=0.8',url],{maxBuffer:10*1024*1024});const h=stdout;if(h.length<500||/cloudflare|verify you are human|access denied/i.test(h.slice(0,12000)))throw Error('Officiel side blokeret/ufuldstændig '+url);return h;}
-function collect(h,base){const m=new Map();for(const x of h.matchAll(/<a\b[^>]*href=["']([^"']*\/program\/musik\/([^"'/?#]+)[^"']*)["'][^>]*>([\s\S]*?)<\/a>/gi)){const name=plain(x[3]),id=slug(name);if(name&&id)m.set(id,{slug:id,name,url:new URL(decode(x[1]),base).href});}return [...m.values()];}
-function metadata(h){const t=plain(h),o={};const d=t.match(/(?:mandag|tirsdag|onsdag|torsdag|fredag|lørdag|søndag)\s+(\d{1,2})\.?\s+(januar|februar|marts|april|maj|juni|juli|august|september|oktober|november|december)/i);if(d)o.date=YEAR+'-'+String(MONTHS[d[2].toLowerCase()]).padStart(2,'0')+'-'+String(+d[1]).padStart(2,'0');const s=STAGES.find(x=>t.toLowerCase().includes(x.toLowerCase()));if(s)o.stage=s;const a=t.match(/(?:spilletid|koncertstart|starttid|starter\s+kl\.?|kl\.)\s*(\d{1,2}[:.]\d{2})/i),b=t.match(/(?:slutter\s+kl\.?|slut\s+kl\.?|til\s+kl\.?)\s*(\d{1,2}[:.]\d{2})/i);if(a)o.start=a[1].replace('.',':').padStart(5,'0');if(b)o.end=b[1].replace('.',':').padStart(5,'0');return o;}
-const dayKey=d=>({'2027-06-30':'ons','2027-07-01':'tor','2027-07-02':'fre','2027-07-03':'lor'})[d];
-async function main(){const prev=JSON.parse(await readFile(DATA,'utf8')),over=JSON.parse(await readFile(OVERRIDES,'utf8')),artists=collect(await page(SOURCE),SOURCE);if(artists.length<Math.max(1,Math.floor((prev.artists||[]).length*.8)))throw Error('Sikkerhedsstop: uventet fald i kunstnerantal');console.log('Kunstnere fundet på programsiden: '+artists.length+'; '+artists.map(a=>a.name).join(' | '));const found=await Promise.all(artists.map(async a=>{try{return {...a,...metadata(await page(a.url))};}catch(e){console.warn(a.name+': '+e.message);return a;}}));const am=new Map((prev.artists||[]).map(a=>[a.id,a])),pm=new Map((prev.performances||[]).map(p=>[p.artistId,p])),seen=new Set();for(const a of found){seen.add(a.slug);am.set(a.slug,{...am.get(a.slug),id:a.slug,name:a.name});const old=pm.get(a.slug)||{id:'roskilde-'+YEAR+'-'+a.slug,artistId:a.slug,status:'announced',firstSeen:new Date().toISOString().slice(0,10)},manual=over[a.slug]||{},day=(a.date&&dayKey(a.date))||manual.day||old.day,stageId=(a.stage&&slug(a.stage))||manual.stageId||old.stageId,next={...old,url:a.url,...(day?{day}:{}),...(stageId?{stageId}:{}),...(a.start||manual.start||old.start?{start:a.start||manual.start||old.start}:{}),...(a.end||manual.end||old.end?{end:a.end||manual.end||old.end}:{})};if(next.start)next.status='scheduled';pm.set(a.slug,next);}const active=[...pm.values()].filter(p=>p.status!=='cancelled'),removed=active.filter(p=>!seen.has(p.artistId));if(active.length&&removed.length/active.length>.2)throw Error('Sikkerhedsstop: '+removed.length+'/'+active.length+' navne mangler. Ikke fundet: '+removed.map(p=>p.artistId).join(', '));for(const p of removed)pm.set(p.artistId,{...p,status:'cancelled'});const out={...prev,festival:'roskilde',year:YEAR,source:SOURCE,artists:[...am.values()].sort((a,b)=>a.id.localeCompare(b.id)),performances:[...pm.values()].sort((a,b)=>a.id.localeCompare(b.id))};await mkdir(dirname(DATA),{recursive:true});await writeFile(DATA,JSON.stringify(out,null,2)+'\n');console.log('Synkroniseret '+found.length+' kunstnere; '+removed.length+' aflyst.');}
-main().catch(e=>{console.error(e);process.exit(1);});
+import assert from 'node:assert/strict'
+import {writeFileSync,renameSync} from 'node:fs'
+import {collect} from './source.mjs'
+import {json,validate,source} from './validate.mjs'
+
+const file = 'data/2027/lineup.json'
+const byId = (a,b)=>a.id.localeCompare(b.id,'en')
+const labels = ['Lørdag','Søndag','Mandag','Tirsdag','Onsdag','Torsdag','Fredag','Lørdag']
+
+function slotFields(data,show) {
+  const fields = {}
+  if (show.date) {
+    let day = data.days.find(d=>d.date===show.date)
+    if (!day) {
+      const index = (Date.parse(show.date)-Date.parse('2027-06-26'))/86400000
+      day = {key:'d'+show.date.slice(-2),label:labels[index],date:show.date}
+      data.days.push(day)
+      data.days.sort((a,b)=>a.date.localeCompare(b.date))
+    }
+    fields.day = day.key
+  }
+  if (show.stage) {
+    const id = show.stage.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
+    const stage = data.stages.find(s=>s.id===id)
+    if (!stage) data.stages.push({id,name:show.stage,order:data.stages.length+1})
+    else assert.equal(stage.name.toLowerCase(),show.stage.toLowerCase())
+    fields.stageId = id
+  }
+  if (show.start) fields.start = show.start
+  if (show.end) fields.end = show.end
+  return fields
+}
+
+export function merge(previous,entries,overrides={},today=new Date().toISOString().slice(0,10)) {
+  const data = structuredClone(validate(previous))
+  const artists = new Map(data.artists.map(a=>[a.id,a]))
+  const performances = new Map(data.performances.map(p=>[p.id,p]))
+  const seen = new Set(entries.map(e=>e.artist.id))
+  assert(seen.size===entries.length && seen.size>0)
+  const missing = data.artists.filter(a=>!seen.has(a.id))
+  assert(missing.length<=artists.size*.2,'For mange manglende profiler')
+  if (missing.length) console.warn('Beholdt uden observation',missing.map(a=>a.id))
+  const applied = {}
+  for (const {artist,url,shows} of entries) {
+    const artistId = artist.id
+    const base = 'roskilde-2027-'+artistId
+    const old = data.performances.filter(p=>p.artistId===artistId)
+    artists.set(artistId,artist)
+    const slots = (shows.length?shows:[{}]).map(s=>({fields:slotFields(data,s),cancelled:s.cancelled}))
+    slots.sort((a,b)=>JSON.stringify(a.fields).localeCompare(JSON.stringify(b.fields)))
+    assert.equal(new Set(slots.map(s=>JSON.stringify(s.fields))).size,slots.length,'Dubleret koncert')
+    // Match unambiguous unchanged dates first, then a single remaining move.
+    for (const key of ['start','day','stageId']) {
+      for (const slot of slots.filter(s=>!s.old && s.fields[key])) {
+        const match = p=>p[key]===slot.fields[key]
+        const candidates = old.filter(match)
+        if (candidates.length===1 && slots.filter(s=>!s.old && match(s.fields)).length===1) {
+          slot.old = candidates[0]
+          old.splice(old.indexOf(slot.old),1)
+        }
+      }
+    }
+    const unmatched = slots.filter(s=>!s.old)
+    if (old.length && unmatched.length) {
+      assert(old.length===1 && (unmatched.length===1 || !old[0].day && !old[0].start),'Tvetydige koncerter '+artistId)
+      unmatched[0].old = old[0]
+    }
+
+    for (const {old:p,fields,cancelled} of slots) {
+      let id = p?.id ?? base
+      if (!p) {
+        assert(!performances.has(base) || performances.get(base).artistId===artistId)
+        for(let i=2;performances.has(id);i++) id = base+'-'+i
+      }
+      const manual = overrides[id] ?? (id===base ? overrides[artistId] : undefined) ?? {}
+      const next = {id,artistId,status:'announced',firstSeen:p?.firstSeen??today,url}
+      for (const key of ['day','stageId','start','end']) {
+        const value = fields[key] ?? p?.[key] ?? manual[key]
+        if (value) next[key] = value
+        if (!fields[key] && value) (applied[id]??={})[key] = value===manual[key]?'manual':'retained'
+      }
+      if (p?.start && fields.start && fields.start!==p.start && !fields.end) delete next.end
+      if (next.start) next.status='scheduled'
+      if (cancelled || p?.status==='cancelled' || manual.status==='cancelled') next.status='cancelled'
+      if (manual.status) {
+        assert(manual.status==='cancelled' && manual.evidence?.startsWith(source.split('/program')[0]+'/'))
+        ;(applied[id]??={}).status = manual.evidence
+      }
+      performances.set(id,next)
+    }
+  }
+  for(const [key,override] of Object.entries(overrides)) {
+    assert(artists.has(key)||performances.has(key),key)
+    assert(Object.keys(override).every(k=>['day','stageId','start','end','status','evidence'].includes(k)))
+  }
+  data.artists = [...artists.values()].sort(byId)
+  data.performances = [...performances.values()].sort(byId)
+  return {data:validate(data),applied}
+}
+
+export async function sync(path=file,fetchEntries=collect,overrides=json('overrides/2027.json')) {
+  const previous = json(path)
+  const entries = await fetchEntries()
+  if (process.env.RF_IMPORT==='1') {
+    const excluded = ['celso-pina','putumayo','denzel-curry']
+    previous.artists = previous.artists.filter(a=>!excluded.includes(a.id))
+    previous.performances = previous.performances.filter(p=>!excluded.includes(p.artistId))
+    for (const p of previous.performances) {
+      delete p.day
+      delete p.stageId
+    }
+  }
+  const {data,applied} = merge(previous,entries,overrides)
+  assert.deepEqual(merge(data,entries,overrides).data,data)
+  console.log('Undtagelser fra officielle felter',JSON.stringify(applied))
+  console.log('Profiler',entries.length,'Koncerter',data.performances.length)
+  writeFileSync(path+'.tmp',JSON.stringify(data,null,2)+'\n')
+  renameSync(path+'.tmp',path)
+}
+
+if (import.meta.main) await sync()

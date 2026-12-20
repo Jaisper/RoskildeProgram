@@ -14,10 +14,6 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci --ignore-scripts
-      - run: |
-          node --input-type=module <<'JS'
-          import {collect} from './src/source.mjs'
-          import {validate,json} from './src/validate.mjs'
-          validate(json('data/2027/lineup.json'))
-          for(const e of await collect()) console.log(e.artist.id,JSON.stringify(e.shows))
-          JS
+      - run: npm test
+      - run: RF_IMPORT=1 npm run sync
+      - run: npm test
