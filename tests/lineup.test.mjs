@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFile} from 'node:fs/promises';
+test('lineup indeholder 2027-data og unikke id’er',async()=>{const d=JSON.parse(await readFile(new URL('../data/2027/lineup.json',import.meta.url),'utf8'));assert.equal(d.year,2027);assert.ok(d.artists.length>=40);assert.equal(new Set(d.artists.map(x=>x.id)).size,d.artists.length);assert.equal(new Set(d.performances.map(x=>x.artistId)).size,d.performances.length);});
+test('overrides indeholder kendte programrettelser',async()=>{const o=JSON.parse(await readFile(new URL('../overrides/2027.json',import.meta.url),'utf8'));assert.ok(Object.keys(o).length>0);});
