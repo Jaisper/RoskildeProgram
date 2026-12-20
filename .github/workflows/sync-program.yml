@@ -4,9 +4,12 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
+concurrency: rf27
 jobs:
   test:
+    if: github.ref == 'refs/heads/main'
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -17,3 +20,24 @@ jobs:
       - run: npm test
       - run: RF_IMPORT=1 npm run sync
       - run: npm test
+      - run: |
+          node -e "let d=require('./data/2027/lineup.json');require('assert').deepStrictEqual([d.artists.length,d.performances.length,d.performances.filter(p=>p.day).length,d.performances.filter(p=>p.stageId).length,d.performances.filter(p=>p.start).length],[47,47,20,4,0])"
+      - name: Publish validated data
+        run: |
+          file=data/2027/lineup.json
+          if ! git diff --quiet -- "$file"; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add -- "$file"
+            git commit -m 'Opdater Roskilde 2027 fra det officielle program'
+            git push origin HEAD:main
+          fi
+          url="https://raw.githubusercontent.com/Jaisper/RoskildeProgram/main/$file"
+          for i in 1 2 3 4; do
+            if curl -fsS --max-time 20 "$url" -o /tmp/public.json && cmp "$file" /tmp/public.json; then
+              echo 'Public JSON matches candidate'
+              exit 0
+            fi
+            sleep 15
+          done
+          exit 1

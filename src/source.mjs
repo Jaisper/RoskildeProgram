@@ -50,7 +50,6 @@ export function program(html) {
       description:row.subheader.trim(),descriptionSource:'Roskilde Festival',descriptionUrl:url
     })
     if (row.genres?.length) artist.genres = row.genres
-    if (row.filterIds?.length) console.log(id,row.filterIds)
     result.set(id,{artist,url})
   }
   assert(result.size,'Tomt program')
