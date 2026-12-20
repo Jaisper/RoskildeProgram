@@ -20,7 +20,13 @@
       "date": "2027-06-26"
     }
   ],
-  "stages": [],
+  "stages": [
+    {
+      "id": "magicbox",
+      "name": "Magicbox",
+      "order": 1
+    }
+  ],
   "artists": [
     {
       "id": "alison-moyet-2",
@@ -201,7 +207,8 @@
       "artistId": "argy-2",
       "status": "announced",
       "firstSeen": "2026-12-20",
-      "url": "https://www.tinderbox.dk/artister/argy-2/"
+      "url": "https://www.tinderbox.dk/artister/argy-2/",
+      "stageId": "magicbox"
     },
     {
       "id": "tinderbox-2027-becky-g",
@@ -215,7 +222,8 @@
       "artistId": "benwal-2",
       "status": "announced",
       "firstSeen": "2026-12-20",
-      "url": "https://www.tinderbox.dk/artister/benwal-2/"
+      "url": "https://www.tinderbox.dk/artister/benwal-2/",
+      "stageId": "magicbox"
     },
     {
       "id": "tinderbox-2027-carllo-yaboy-2",
@@ -271,7 +279,8 @@
       "artistId": "lilly-palmer-2",
       "status": "announced",
       "firstSeen": "2026-12-20",
-      "url": "https://www.tinderbox.dk/artister/lilly-palmer-2/"
+      "url": "https://www.tinderbox.dk/artister/lilly-palmer-2/",
+      "stageId": "magicbox"
     },
     {
       "id": "tinderbox-2027-lisa-ekdahl-2",
@@ -314,14 +323,16 @@
       "artistId": "rune-rask-2",
       "status": "announced",
       "firstSeen": "2026-12-20",
-      "url": "https://www.tinderbox.dk/artister/rune-rask-2/"
+      "url": "https://www.tinderbox.dk/artister/rune-rask-2/",
+      "stageId": "magicbox"
     },
     {
       "id": "tinderbox-2027-sebastian-ingrosso-2",
       "artistId": "sebastian-ingrosso-2",
       "status": "announced",
       "firstSeen": "2026-12-20",
-      "url": "https://www.tinderbox.dk/artister/sebastian-ingrosso-2/"
+      "url": "https://www.tinderbox.dk/artister/sebastian-ingrosso-2/",
+      "stageId": "magicbox"
     },
     {
       "id": "tinderbox-2027-sivas",
