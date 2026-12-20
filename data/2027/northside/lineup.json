@@ -1,0 +1,400 @@
+{
+  "festival": "northside",
+  "year": 2027,
+  "source": "https://www.northside.dk/da/artists",
+  "baseline": "2026-12-20",
+  "days": [
+    {
+      "key": "tor",
+      "label": "Torsdag",
+      "date": "2027-06-10"
+    },
+    {
+      "key": "fre",
+      "label": "Fredag",
+      "date": "2027-06-11"
+    },
+    {
+      "key": "lor",
+      "label": "Lørdag",
+      "date": "2027-06-12"
+    }
+  ],
+  "stages": [],
+  "artists": [
+    {
+      "id": "akrilla",
+      "name": "AKRIILA",
+      "description": "Fra teenageværelset i Santiago til en af Latinamerikas mest spændende nye stemmer",
+      "descriptionSource": "NorthSide",
+      "descriptionUrl": "https://www.northside.dk/da/acts/akrilla"
+    },
+    {
+      "id": "angine-de-poitrine",
+      "name": "Angine de Poitrine",
+      "description": "Angine de Poitrine",
+      "descriptionSource": "NorthSide",
+      "descriptionUrl": "https://www.northside.dk/da/acts/angine-de-poitrine"
+    },
+    {
+      "id": "bicep-live",
+      "name": "Bicep (Live)"
+    },
+    {
+      "id": "cake",
+      "name": "Cake",
+      "description": "CAKE er klar til at servere et stykke alternativ rock",
+      "descriptionSource": "NorthSide",
+      "descriptionUrl": "https://www.northside.dk/da/acts/cake"
+    },
+    {
+      "id": "carllo-yaboy",
+      "name": "CARLLO YABOY"
+    },
+    {
+      "id": "chvrches",
+      "name": "CHVRCHES"
+    },
+    {
+      "id": "jalen-ngonda",
+      "name": "Jalen Ngonda",
+      "description": "Jalen Ngonda er som taget ud af soulmusikkens guldalder",
+      "descriptionSource": "NorthSide",
+      "descriptionUrl": "https://www.northside.dk/da/acts/jalen-ngonda"
+    },
+    {
+      "id": "joey-valence-and-brae",
+      "name": "Joey Valence & Brae",
+      "description": "Er du klar til en hæsblæsende hiphopfest uden bremser?",
+      "descriptionSource": "NorthSide",
+      "descriptionUrl": "https://www.northside.dk/da/acts/joey-valence-and-brae"
+    },
+    {
+      "id": "jungle",
+      "name": "Jungle"
+    },
+    {
+      "id": "kind-mod-kind",
+      "name": "Kind mod Kind",
+      "description": "Kind mod Kind byder op til euforisk dansefest på NS27",
+      "descriptionSource": "NorthSide",
+      "descriptionUrl": "https://www.northside.dk/da/acts/kind-mod-kind"
+    },
+    {
+      "id": "mille-artist",
+      "name": "Mille",
+      "description": "Klar til at dagdrømme med Mille?",
+      "descriptionSource": "NorthSide",
+      "descriptionUrl": "https://www.northside.dk/da/acts/mille_artist"
+    },
+    {
+      "id": "mph",
+      "name": "MPH"
+    },
+    {
+      "id": "omah-lay-artist",
+      "name": "Omah Lay",
+      "description": "Omah Lay er afrobeat-fænomenet, som vi alle har manglet!",
+      "descriptionSource": "NorthSide",
+      "descriptionUrl": "https://www.northside.dk/da/acts/omah-lay_artist"
+    },
+    {
+      "id": "phoebe-bridgers",
+      "name": "Phoebe Bridgers",
+      "description": "Phoebe Bridgers er den ultimative grænsebryder indenfor indie",
+      "descriptionSource": "NorthSide",
+      "descriptionUrl": "https://www.northside.dk/da/acts/phoebe-bridgers"
+    },
+    {
+      "id": "pollyfromthedirt",
+      "name": "Pollyfromthedirt",
+      "description": "Klar til at grave dig ned i Pollyfromthedirts skæve univers?",
+      "descriptionSource": "NorthSide",
+      "descriptionUrl": "https://www.northside.dk/da/acts/pollyfromthedirt"
+    },
+    {
+      "id": "sivas",
+      "name": "Sivas"
+    },
+    {
+      "id": "smoegmaend",
+      "name": "Smøgmænd",
+      "description": "Klar til at træde ind i Smøgmænds kultiske midnatsmesse?",
+      "descriptionSource": "NorthSide",
+      "descriptionUrl": "https://www.northside.dk/da/acts/smoegmaend"
+    },
+    {
+      "id": "smooch",
+      "name": "Smooch!"
+    },
+    {
+      "id": "snuggle",
+      "name": "snuggle",
+      "description": "Klar til at putte dig ind i snuggles varme arme?",
+      "descriptionSource": "NorthSide",
+      "descriptionUrl": "https://www.northside.dk/da/acts/snuggle"
+    },
+    {
+      "id": "the-strokes",
+      "name": "The Strokes"
+    },
+    {
+      "id": "tinariwen",
+      "name": "Tinariwen",
+      "description": "Tinariwen tager Sahara hele vejen med til Eskelunden",
+      "descriptionSource": "NorthSide",
+      "descriptionUrl": "https://www.northside.dk/da/acts/tinariwen"
+    },
+    {
+      "id": "truman-sinclair",
+      "name": "Truman Sinclair",
+      "description": "Truman Sinclair blander rockenergi med følsom folk og americana",
+      "descriptionSource": "NorthSide",
+      "descriptionUrl": "https://www.northside.dk/da/acts/truman-sinclair"
+    },
+    {
+      "id": "tsar-b",
+      "name": "Tsar B"
+    },
+    {
+      "id": "turnstile",
+      "name": "Turnstile",
+      "description": "Klar til at blive blæst bagover af Turnstile?",
+      "descriptionSource": "NorthSide",
+      "descriptionUrl": "https://www.northside.dk/da/acts/turnstile"
+    },
+    {
+      "id": "twin-temple",
+      "name": "Twin Temple"
+    },
+    {
+      "id": "von-quar",
+      "name": "Von Quar",
+      "description": "Von Quar er Danmarks største band (i antal)",
+      "descriptionSource": "NorthSide",
+      "descriptionUrl": "https://www.northside.dk/da/acts/von-quar"
+    },
+    {
+      "id": "wallows",
+      "name": "Wallows"
+    }
+  ],
+  "performances": [
+    {
+      "id": "northside-2027-akrilla",
+      "artistId": "akrilla",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.northside.dk/da/acts/akrilla",
+      "day": "fre"
+    },
+    {
+      "id": "northside-2027-angine-de-poitrine",
+      "artistId": "angine-de-poitrine",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.northside.dk/da/acts/angine-de-poitrine",
+      "day": "tor"
+    },
+    {
+      "id": "northside-2027-bicep-live",
+      "artistId": "bicep-live",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.northside.dk/da/acts/bicep-live",
+      "day": "tor"
+    },
+    {
+      "id": "northside-2027-cake",
+      "artistId": "cake",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.northside.dk/da/acts/cake",
+      "day": "tor"
+    },
+    {
+      "id": "northside-2027-carllo-yaboy",
+      "artistId": "carllo-yaboy",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.northside.dk/da/acts/carllo-yaboy",
+      "day": "fre"
+    },
+    {
+      "id": "northside-2027-chvrches",
+      "artistId": "chvrches",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.northside.dk/da/acts/chvrches",
+      "day": "tor"
+    },
+    {
+      "id": "northside-2027-jalen-ngonda",
+      "artistId": "jalen-ngonda",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.northside.dk/da/acts/jalen-ngonda",
+      "day": "fre"
+    },
+    {
+      "id": "northside-2027-joey-valence-and-brae",
+      "artistId": "joey-valence-and-brae",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.northside.dk/da/acts/joey-valence-and-brae",
+      "day": "lor"
+    },
+    {
+      "id": "northside-2027-jungle",
+      "artistId": "jungle",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.northside.dk/da/acts/jungle",
+      "day": "tor"
+    },
+    {
+      "id": "northside-2027-kind-mod-kind",
+      "artistId": "kind-mod-kind",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.northside.dk/da/acts/kind-mod-kind",
+      "day": "fre"
+    },
+    {
+      "id": "northside-2027-mille-artist",
+      "artistId": "mille-artist",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.northside.dk/da/acts/mille_artist",
+      "day": "lor"
+    },
+    {
+      "id": "northside-2027-mph",
+      "artistId": "mph",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.northside.dk/da/acts/mph",
+      "day": "fre"
+    },
+    {
+      "id": "northside-2027-omah-lay-artist",
+      "artistId": "omah-lay-artist",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.northside.dk/da/acts/omah-lay_artist",
+      "day": "tor"
+    },
+    {
+      "id": "northside-2027-phoebe-bridgers",
+      "artistId": "phoebe-bridgers",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.northside.dk/da/acts/phoebe-bridgers",
+      "day": "fre"
+    },
+    {
+      "id": "northside-2027-pollyfromthedirt",
+      "artistId": "pollyfromthedirt",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.northside.dk/da/acts/pollyfromthedirt",
+      "day": "lor"
+    },
+    {
+      "id": "northside-2027-sivas",
+      "artistId": "sivas",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.northside.dk/da/acts/sivas",
+      "day": "tor"
+    },
+    {
+      "id": "northside-2027-smoegmaend",
+      "artistId": "smoegmaend",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.northside.dk/da/acts/smoegmaend",
+      "day": "lor"
+    },
+    {
+      "id": "northside-2027-smooch",
+      "artistId": "smooch",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.northside.dk/da/acts/smooch",
+      "day": "lor"
+    },
+    {
+      "id": "northside-2027-snuggle",
+      "artistId": "snuggle",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.northside.dk/da/acts/snuggle",
+      "day": "tor"
+    },
+    {
+      "id": "northside-2027-the-strokes",
+      "artistId": "the-strokes",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.northside.dk/da/acts/the-strokes",
+      "day": "lor"
+    },
+    {
+      "id": "northside-2027-tinariwen",
+      "artistId": "tinariwen",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.northside.dk/da/acts/tinariwen",
+      "day": "lor"
+    },
+    {
+      "id": "northside-2027-truman-sinclair",
+      "artistId": "truman-sinclair",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.northside.dk/da/acts/truman-sinclair",
+      "day": "fre"
+    },
+    {
+      "id": "northside-2027-tsar-b",
+      "artistId": "tsar-b",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.northside.dk/da/acts/tsar-b",
+      "day": "lor"
+    },
+    {
+      "id": "northside-2027-turnstile",
+      "artistId": "turnstile",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.northside.dk/da/acts/turnstile",
+      "day": "tor"
+    },
+    {
+      "id": "northside-2027-twin-temple",
+      "artistId": "twin-temple",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.northside.dk/da/acts/twin-temple",
+      "day": "lor"
+    },
+    {
+      "id": "northside-2027-von-quar",
+      "artistId": "von-quar",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.northside.dk/da/acts/von-quar",
+      "day": "tor"
+    },
+    {
+      "id": "northside-2027-wallows",
+      "artistId": "wallows",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.northside.dk/da/acts/wallows",
+      "day": "lor"
+    }
+  ]
+}
