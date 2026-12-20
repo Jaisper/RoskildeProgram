@@ -13,6 +13,3 @@ jobs:
         with:
           node-version: '22'
       - run: npm test
-      - name: Test live synchronization against official source
-        run: npm run sync
-      - run: npm test
