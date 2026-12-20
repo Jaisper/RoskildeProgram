@@ -1,0 +1,363 @@
+{
+  "festival": "tinderbox",
+  "year": 2027,
+  "source": "https://www.tinderbox.dk/artister/",
+  "baseline": "2026-12-20",
+  "days": [
+    {
+      "key": "tor",
+      "label": "Torsdag",
+      "date": "2027-06-24"
+    },
+    {
+      "key": "fre",
+      "label": "Fredag",
+      "date": "2027-06-25"
+    },
+    {
+      "key": "lor",
+      "label": "Lørdag",
+      "date": "2027-06-26"
+    }
+  ],
+  "stages": [],
+  "artists": [
+    {
+      "id": "alison-moyet-2",
+      "name": "ALISON MOYET",
+      "description": "Ikoniske Alison Moyet gæster Tusindårsskoven",
+      "descriptionSource": "Tinderbox",
+      "descriptionUrl": "https://www.tinderbox.dk/artister/alison-moyet-2/"
+    },
+    {
+      "id": "argy-2",
+      "name": "ARGY",
+      "description": "Argy vender tilbage til Magicbox",
+      "descriptionSource": "Tinderbox",
+      "descriptionUrl": "https://www.tinderbox.dk/artister/argy-2/"
+    },
+    {
+      "id": "becky-g",
+      "name": "BECKY G",
+      "description": "Kridt danseskoene og smør hofterne – Becky G rammer Tinderbox",
+      "descriptionSource": "Tinderbox",
+      "descriptionUrl": "https://www.tinderbox.dk/artister/becky-g/"
+    },
+    {
+      "id": "benwal-2",
+      "name": "BENWAL",
+      "description": "Fra hjembyens fester til back-to-back med Armin van Buuren",
+      "descriptionSource": "Tinderbox",
+      "descriptionUrl": "https://www.tinderbox.dk/artister/benwal-2/"
+    },
+    {
+      "id": "carllo-yaboy-2",
+      "name": "CARLLO YABOY",
+      "description": "”Come Close” når CARLLO YABOY indtager Tusindårsskoven",
+      "descriptionSource": "Tinderbox",
+      "descriptionUrl": "https://www.tinderbox.dk/artister/carllo-yaboy-2/"
+    },
+    {
+      "id": "elsked",
+      "name": "ELSKED",
+      "description": "”1000 Hænder” i vejret når Elsked gæster Tusindårsskoven",
+      "descriptionSource": "Tinderbox",
+      "descriptionUrl": "https://www.tinderbox.dk/artister/elsked/"
+    },
+    {
+      "id": "gilli",
+      "name": "GILLI",
+      "description": "Den mest streamede kunstner i Danmark indtager Tinderbox 2027: Gilli",
+      "descriptionSource": "Tinderbox",
+      "descriptionUrl": "https://www.tinderbox.dk/artister/gilli/"
+    },
+    {
+      "id": "kind-mod-kind-2",
+      "name": "KIND MOD KIND",
+      "description": "Dansegulv og fællessang smelter sammen når Kind mod Kind indtager Tusindårsskoven",
+      "descriptionSource": "Tinderbox",
+      "descriptionUrl": "https://www.tinderbox.dk/artister/kind-mod-kind-2/"
+    },
+    {
+      "id": "kings-of-leon-2",
+      "name": "KINGS OF LEON",
+      "description": "Kejserlige Kings of Leon melder klar til Tinderbox 2027",
+      "descriptionSource": "Tinderbox",
+      "descriptionUrl": "https://www.tinderbox.dk/artister/kings-of-leon-2/"
+    },
+    {
+      "id": "kliken-2",
+      "name": "KLIKEN",
+      "description": "Bliv en del af KLIKEN på Tinderbox 2027",
+      "descriptionSource": "Tinderbox",
+      "descriptionUrl": "https://www.tinderbox.dk/artister/kliken-2/"
+    },
+    {
+      "id": "lamin",
+      "name": "LAMIN",
+      "description": "Gå ”All In” med Lamin på Tinderbox",
+      "descriptionSource": "Tinderbox",
+      "descriptionUrl": "https://www.tinderbox.dk/artister/lamin/"
+    },
+    {
+      "id": "lilly-palmer-2",
+      "name": "LILLY PALMER",
+      "description": "Lilly Palmer tager techno fra undergrunden til hovedscenen",
+      "descriptionSource": "Tinderbox",
+      "descriptionUrl": "https://www.tinderbox.dk/artister/lilly-palmer-2/"
+    },
+    {
+      "id": "lisa-ekdahl-2",
+      "name": "Lisa Ekdahl",
+      "description": "Svensk bossanova under trækronerne: Lisa Ekdahl kommer til Tinderbox 2027",
+      "descriptionSource": "Tinderbox",
+      "descriptionUrl": "https://www.tinderbox.dk/artister/lisa-ekdahl-2/"
+    },
+    {
+      "id": "mille-2",
+      "name": "Mille",
+      "description": "Dagdrømme bliver til virkelighed med Mille på Tinderbox 2027",
+      "descriptionSource": "Tinderbox",
+      "descriptionUrl": "https://www.tinderbox.dk/artister/mille-2/"
+    },
+    {
+      "id": "myles-smith-2",
+      "name": "Myles Smith",
+      "description": "It’s okay to feel med Myles Smith på Tinderbox 2027",
+      "descriptionSource": "Tinderbox",
+      "descriptionUrl": "https://www.tinderbox.dk/artister/myles-smith-2/"
+    },
+    {
+      "id": "pil-2",
+      "name": "PIL",
+      "description": "Dronning af Månen lander i Tusindårsskoven på Tinderbox 2027: Pil",
+      "descriptionSource": "Tinderbox",
+      "descriptionUrl": "https://www.tinderbox.dk/artister/pil-2/"
+    },
+    {
+      "id": "robbie-williams-2",
+      "name": "Robbie Williams",
+      "description": "Er du klar til at blive entertained af Robbie Williams i Tusindårsskoven til TB27?",
+      "descriptionSource": "Tinderbox",
+      "descriptionUrl": "https://www.tinderbox.dk/artister/robbie-williams-2/"
+    },
+    {
+      "id": "rune-rask-2",
+      "name": "Rune Rask",
+      "description": "Manden bag Suspekt-lyden har fundet et nyt hjem på dansegulvet",
+      "descriptionSource": "Tinderbox",
+      "descriptionUrl": "https://www.tinderbox.dk/artister/rune-rask-2/"
+    },
+    {
+      "id": "sebastian-ingrosso-2",
+      "name": "Sebastian Ingrosso",
+      "description": "Det svenske mafiamedlem går solo på Magicbox",
+      "descriptionSource": "Tinderbox",
+      "descriptionUrl": "https://www.tinderbox.dk/artister/sebastian-ingrosso-2/"
+    },
+    {
+      "id": "sivas",
+      "name": "SIVAS",
+      "description": "Araba, Para og et nyt kapitel i dansk musik: Sivas på Tinderbox 2027",
+      "descriptionSource": "Tinderbox",
+      "descriptionUrl": "https://www.tinderbox.dk/artister/sivas/"
+    },
+    {
+      "id": "slash-featuring-myles-kennedy-and-the-conspirators-2",
+      "name": "Slash featuring Myles Kennedy and the Conspirators",
+      "description": "Rock royalty Slash til TB27",
+      "descriptionSource": "Tinderbox",
+      "descriptionUrl": "https://www.tinderbox.dk/artister/slash-featuring-myles-kennedy-and-the-conspirators-2/"
+    },
+    {
+      "id": "smoegmaend-2",
+      "name": "SMØGMÆND",
+      "description": "Gemen eller genial? Smøgmænd på Tinderbox i 2027",
+      "descriptionSource": "Tinderbox",
+      "descriptionUrl": "https://www.tinderbox.dk/artister/smoegmaend-2/"
+    },
+    {
+      "id": "take-that-2",
+      "name": "Take That"
+    },
+    {
+      "id": "von-quar-2",
+      "name": "Von Quar",
+      "description": "Hooligan-klang med Von Quar til Tinderbox 2027",
+      "descriptionSource": "Tinderbox",
+      "descriptionUrl": "https://www.tinderbox.dk/artister/von-quar-2/"
+    }
+  ],
+  "performances": [
+    {
+      "id": "tinderbox-2027-alison-moyet-2",
+      "artistId": "alison-moyet-2",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.tinderbox.dk/artister/alison-moyet-2/"
+    },
+    {
+      "id": "tinderbox-2027-argy-2",
+      "artistId": "argy-2",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.tinderbox.dk/artister/argy-2/"
+    },
+    {
+      "id": "tinderbox-2027-becky-g",
+      "artistId": "becky-g",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.tinderbox.dk/artister/becky-g/"
+    },
+    {
+      "id": "tinderbox-2027-benwal-2",
+      "artistId": "benwal-2",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.tinderbox.dk/artister/benwal-2/"
+    },
+    {
+      "id": "tinderbox-2027-carllo-yaboy-2",
+      "artistId": "carllo-yaboy-2",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.tinderbox.dk/artister/carllo-yaboy-2/"
+    },
+    {
+      "id": "tinderbox-2027-elsked",
+      "artistId": "elsked",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.tinderbox.dk/artister/elsked/"
+    },
+    {
+      "id": "tinderbox-2027-gilli",
+      "artistId": "gilli",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.tinderbox.dk/artister/gilli/"
+    },
+    {
+      "id": "tinderbox-2027-kind-mod-kind-2",
+      "artistId": "kind-mod-kind-2",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.tinderbox.dk/artister/kind-mod-kind-2/"
+    },
+    {
+      "id": "tinderbox-2027-kings-of-leon-2",
+      "artistId": "kings-of-leon-2",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.tinderbox.dk/artister/kings-of-leon-2/"
+    },
+    {
+      "id": "tinderbox-2027-kliken-2",
+      "artistId": "kliken-2",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.tinderbox.dk/artister/kliken-2/"
+    },
+    {
+      "id": "tinderbox-2027-lamin",
+      "artistId": "lamin",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.tinderbox.dk/artister/lamin/"
+    },
+    {
+      "id": "tinderbox-2027-lilly-palmer-2",
+      "artistId": "lilly-palmer-2",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.tinderbox.dk/artister/lilly-palmer-2/"
+    },
+    {
+      "id": "tinderbox-2027-lisa-ekdahl-2",
+      "artistId": "lisa-ekdahl-2",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.tinderbox.dk/artister/lisa-ekdahl-2/"
+    },
+    {
+      "id": "tinderbox-2027-mille-2",
+      "artistId": "mille-2",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.tinderbox.dk/artister/mille-2/"
+    },
+    {
+      "id": "tinderbox-2027-myles-smith-2",
+      "artistId": "myles-smith-2",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.tinderbox.dk/artister/myles-smith-2/"
+    },
+    {
+      "id": "tinderbox-2027-pil-2",
+      "artistId": "pil-2",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.tinderbox.dk/artister/pil-2/"
+    },
+    {
+      "id": "tinderbox-2027-robbie-williams-2",
+      "artistId": "robbie-williams-2",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.tinderbox.dk/artister/robbie-williams-2/",
+      "day": "tor"
+    },
+    {
+      "id": "tinderbox-2027-rune-rask-2",
+      "artistId": "rune-rask-2",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.tinderbox.dk/artister/rune-rask-2/"
+    },
+    {
+      "id": "tinderbox-2027-sebastian-ingrosso-2",
+      "artistId": "sebastian-ingrosso-2",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.tinderbox.dk/artister/sebastian-ingrosso-2/"
+    },
+    {
+      "id": "tinderbox-2027-sivas",
+      "artistId": "sivas",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.tinderbox.dk/artister/sivas/"
+    },
+    {
+      "id": "tinderbox-2027-slash-featuring-myles-kennedy-and-the-conspirators-2",
+      "artistId": "slash-featuring-myles-kennedy-and-the-conspirators-2",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.tinderbox.dk/artister/slash-featuring-myles-kennedy-and-the-conspirators-2/"
+    },
+    {
+      "id": "tinderbox-2027-smoegmaend-2",
+      "artistId": "smoegmaend-2",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.tinderbox.dk/artister/smoegmaend-2/"
+    },
+    {
+      "id": "tinderbox-2027-take-that-2",
+      "artistId": "take-that-2",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.tinderbox.dk/artister/take-that-2/",
+      "day": "fre"
+    },
+    {
+      "id": "tinderbox-2027-von-quar-2",
+      "artistId": "von-quar-2",
+      "status": "announced",
+      "firstSeen": "2026-12-20",
+      "url": "https://www.tinderbox.dk/artister/von-quar-2/"
+    }
+  ]
+}
