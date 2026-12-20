@@ -3,20 +3,11 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/northside.yml','src/festivals.mjs','tests/festivals.test.mjs']
+    paths: ['.github/workflows/northside.yml','src/northside.mjs','tests/northside.test.mjs']
 permissions:
-  contents: write
+  contents: read
 jobs:
   sync:
-    if: github.ref == 'refs/heads/main'
-    strategy:
-      fail-fast: false
-      matrix:
-        festival: [northside, tinderbox]
-    concurrency: program-${{ matrix.festival }}
-    timeout-minutes: 40
-    env:
-      FESTIVAL: ${{ matrix.festival }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -24,19 +15,6 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci --ignore-scripts
-      - run: npm test
-      - run: node src/festivals.mjs "$FESTIVAL"
       - run: |
-          file=data/2027/$FESTIVAL/lineup.json
-          git add "$file"
-          if ! git diff --cached --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m "Opdater $FESTIVAL 2027"
-            git fetch --unshallow origin main
-            git diff --quiet "$GITHUB_SHA" FETCH_HEAD -- "$file" src/festivals.mjs
-            git rebase FETCH_HEAD
-            git push origin HEAD:main
-          fi
-          curl -fsS --retry 3 "https://raw.githubusercontent.com/Jaisper/RoskildeProgram/main/$file" -o /tmp/public
-          cmp "$file" /tmp/public
+          curl -fsS https://www.northside.dk/da/artists -o page
+          node -e 'let s=require("fs").readFileSync("page","utf8");for(let m of s.matchAll(/\/da\/acts\/[a-z0-9-]+/g)) console.log(s.slice(m.index-55,m.index+60));'
