@@ -16,7 +16,7 @@ jobs:
           node-version: '24'
       - run: npm ci --ignore-scripts
       - run: |
-          for p in sitemap.xml da/artists da/acts/phoebe-bridgers; do
-            curl -fsS "https://www.northside.dk/$p" -o page || continue
-            node -e 'let s=require("fs").readFileSync("page","utf8");console.log(s.slice(0,170),s.match(/<script[^>]{0,180}>/g)?.slice(-5),s.match(/\/da\/acts\/[a-z0-9-]+/g)?.length);for(let m of [...s.matchAll(/phoebe|Fredag/ig)].slice(-7))console.log(s.slice(m.index-130,m.index+180))'
+          for p in da/artists da/acts/phoebe-bridgers; do
+            curl -fsS "https://www.northside.dk/$p" -o page
+            node -e 'let s=require("fs").readFileSync("page","utf8"),a=JSON.parse(s.split("id=\"__NUXT_DATA__\">")[1].split("</script>")[0]);console.log([...new Set(s.match(/\/da\/acts\/[a-z0-9-]+/g))]);for(let [i,v] of a.entries())if(v?.actHero||v?.slug&&a[v.slug]==="phoebe-bridgers"||typeof v==="object"&&v&&!Array.isArray(v)&&Object.values(v).some(k=>a[k]==="Fredag")||v?.acts) console.log(i,JSON.stringify(v),a[v.slug],JSON.stringify(a[v.actHero]));console.log(a.slice(0,55).map(x=>JSON.stringify(x).slice(0,115)))'
           done
