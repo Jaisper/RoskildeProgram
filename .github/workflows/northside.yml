@@ -1,0 +1,20 @@
+name: NorthSide
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/northside.yml','src/northside.mjs','tests/northside.test.mjs']
+permissions:
+  contents: read
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts
+      - run: |
+          git rev-parse HEAD^{tree}
+          curl -sS -i https://www.northside.dk/robots.txt | head -c 1600
