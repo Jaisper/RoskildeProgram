@@ -1,7 +1,7 @@
-name: Roskilde 2027 – daglig programopdatering
+name: Roskilde 2027 – programopdatering
 on:
-  schedule:
-    - cron: '17 5 * * *'
+  # Midlertidigt manuel kørsel: Roskildes website svarer HTTP 403 fra GitHub Actions.
+  # Genaktiver schedule, når en verificeret, tilladt datakilde er etableret.
   workflow_dispatch:
 permissions:
   contents: write
