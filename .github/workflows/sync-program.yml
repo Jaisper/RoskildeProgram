@@ -14,8 +14,11 @@ jobs:
         with:
           node-version: '24'
       - run: |
-          for p in sitemap.xml program program/musik/billie-eilish; do
+          for p in program program/musik/adela; do
             echo "$p"
             curl -fsS -A 'Mozilla/5.0 (compatible; RoskildeProgram/1.0; +https://github.com/Jaisper/RoskildeProgram)' -H 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8' "https://www.roskilde-festival.dk/$p" -o /tmp/page || continue
-            node -e 'let s=require("fs").readFileSync("/tmp/page","utf8");console.log(s.slice(0,160),s.match(/<script[^>]{0,150}>/g)?.slice(-6),s.match(/\/program\/musik\/[^"< ?]+/g)?.slice(0,50)); for(let m of s.matchAll(/Billie Eilish|Orange Scene/g))console.log(s.slice(m.index-130,m.index+240))' | head -c 7000
+            node -e 'let s=require("fs").readFileSync("/tmp/page","utf8").split("__NEXT_DATA__").pop().split("</script>")[0];console.log(s.slice(0,320),s.slice(s.indexOf("daysWithScheduledActs")-200,s.indexOf("daysWithScheduledActs")+1800),s.slice(Math.max(0,s.indexOf("startTime")-400),s.indexOf("startTime")+400),s.match(/"name":"[^"]+"/g)?.slice(0,15))'
           done
+          npm install --ignore-scripts --no-audit
+          echo LOCK
+          cat package-lock.json
