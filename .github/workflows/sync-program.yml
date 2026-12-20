@@ -1,7 +1,10 @@
 name: Live
-on: 
+on:
+  schedule:
+    - cron: "17 5 * * *"
   push:
     branches: [main]
+    paths: ['src/**', 'overrides/2027.json', '.github/workflows/sync-program.yml', 'package*.json']
   workflow_dispatch:
 permissions:
   contents: write
@@ -18,10 +21,8 @@ jobs:
           node-version: '24'
       - run: npm ci --ignore-scripts
       - run: npm test
-      - run: RF_IMPORT=1 npm run sync
+      - run: npm run sync
       - run: npm test
-      - run: |
-          node -e "let d=require('./data/2027/lineup.json');require('assert').deepStrictEqual([d.artists.length,d.performances.length,d.performances.filter(p=>p.day).length,d.performances.filter(p=>p.stageId).length,d.performances.filter(p=>p.start).length],[47,47,20,4,0])"
       - name: Publish validated data
         run: |
           file=data/2027/lineup.json

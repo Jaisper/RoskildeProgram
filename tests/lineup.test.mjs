@@ -75,3 +75,21 @@ test('source and validation failures leave bytes intact',async t=>{
   }
   await assert.rejects(collect(()=> 'User-agent: *\nDisallow: /program'))
 })
+
+test('clock fields and overnight show',()=>{
+  const [slot]=read([{startDate:'2027-07-01T00:00:00',startTime:'2027-07-01T23:30:00',endTime:'2027-07-02T00:30:00'}])
+  assert.equal(slot.start,'23:30')
+  assert.equal(slot.end,'00:30')
+})
+test('identity aliases survive a new headline',()=>{
+  assert.equal(list([{...row,url:'/program/musik/patti-smith-quartet'}])[0].artist.id,'patti-smith')
+})
+test('manual cancellation needs an official link',()=>{
+  assert.throws(()=>run([],base,{'aa-oe':{status:'cancelled'}}))
+  const result=run([],base,{'aa-oe':{status:'cancelled',evidence:entry.url}})
+  assert.equal(result.performances[0].status,'cancelled')
+})
+test('start change does not carry an unrelated end time',()=>{
+  const moved=run([b],run([a]))
+  assert.equal(moved.performances[0].end,undefined)
+})

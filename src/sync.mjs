@@ -45,6 +45,10 @@ export function merge(previous,entries,overrides={},today=new Date().toISOString
     const artistId = artist.id
     const base = 'roskilde-2027-'+artistId
     const old = data.performances.filter(p=>p.artistId===artistId)
+    const previousArtist = artists.get(artistId)
+    if (previousArtist?.descriptionSource==='Roskilde Festival') {
+      assert(artist.description && artist.country,'Ufuldstændig profil '+artistId)
+    }
     artists.set(artistId,artist)
     const slots = (shows.length?shows:[{}]).map(s=>({fields:slotFields(data,s),cancelled:s.cancelled}))
     slots.sort((a,b)=>JSON.stringify(a.fields).localeCompare(JSON.stringify(b.fields)))
@@ -79,7 +83,10 @@ export function merge(previous,entries,overrides={},today=new Date().toISOString
         if (value) next[key] = value
         if (!fields[key] && value) (applied[id]??={})[key] = value===manual[key]?'manual':'retained'
       }
-      if (p?.start && fields.start && fields.start!==p.start && !fields.end) delete next.end
+      if (p?.start && fields.start && fields.start!==p.start && !fields.end) {
+        delete next.end
+        if (applied[id]) delete applied[id].end
+      }
       if (next.start) next.status='scheduled'
       if (cancelled || p?.status==='cancelled' || manual.status==='cancelled') next.status='cancelled'
       if (manual.status) {
@@ -101,15 +108,9 @@ export function merge(previous,entries,overrides={},today=new Date().toISOString
 export async function sync(path=file,fetchEntries=collect,overrides=json('overrides/2027.json')) {
   const previous = json(path)
   const entries = await fetchEntries()
-  if (process.env.RF_IMPORT==='1') {
-    const excluded = ['celso-pina','putumayo','denzel-curry']
-    previous.artists = previous.artists.filter(a=>!excluded.includes(a.id))
-    previous.performances = previous.performances.filter(p=>!excluded.includes(p.artistId))
-    for (const p of previous.performances) {
-      delete p.day
-      delete p.stageId
-    }
-  }
+  const dates = entries.flatMap(e=>e.shows).filter(s=>s.date).length
+  if (path===file) assert(dates>=20,'Tab af officielle koncertdatoer')
+  if (path===file) assert(entries.length >= 40,'Utilstrækkelig RF27-dækning')
   const {data,applied} = merge(previous,entries,overrides)
   assert.deepEqual(merge(data,entries,overrides).data,data)
   console.log('Undtagelser fra officielle felter',JSON.stringify(applied))
