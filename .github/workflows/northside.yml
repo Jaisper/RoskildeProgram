@@ -1,9 +1,11 @@
-name: NorthSide
+name: NorthSide og Tinderbox
 on:
+  schedule:
+    - cron: "37 5 * * *"
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['.github/workflows/northside.yml','src/preview.mjs','tests/festivals.test.mjs']
+    paths: ['.github/workflows/northside.yml','src/festivals.mjs','tests/festivals.test.mjs']
 permissions:
   contents: write
 jobs:
@@ -12,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        festival: [northside]
+        festival: [northside, tinderbox]
     concurrency: program-${{ matrix.festival }}
     timeout-minutes: 40
     env:
@@ -20,12 +22,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
       - run: npm ci --ignore-scripts
       - run: npm test
-      - run: node src/preview.mjs "$FESTIVAL"
+      - run: node src/festivals.mjs "$FESTIVAL"
       - run: |
           file=data/2027/$FESTIVAL/lineup.json
           git add "$file"
@@ -33,8 +37,8 @@ jobs:
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
             git commit -m "Opdater $FESTIVAL 2027"
-            git fetch --unshallow origin main
-            git diff --quiet "$GITHUB_SHA" FETCH_HEAD -- "$file" src/preview.mjs
+            git fetch origin main
+            git diff --quiet "$GITHUB_SHA" FETCH_HEAD -- "$file" src/festivals.mjs
             git rebase FETCH_HEAD
             git push origin HEAD:main
           fi

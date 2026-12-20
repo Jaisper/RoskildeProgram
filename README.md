@@ -33,3 +33,13 @@ Officielle værdier har førsteprioritet. Tidligere oplysninger bevares ved hull
 Manglende profiler på listen logges og bevares. Over 20 % manglende kunstnere, HTTP-fejl, ukendt struktur, ugyldige referencer og tvetydige flytninger stopper kørslen før publicering. Kontrollér kilden og ret parser, aliaser eller data med tilhørende test. Ved behov kan en tidligere version gendannes med git restore fra et kendt godt commit og et nyt valideret commit. Ændringer af festivalens interne JSON kan kræve tilpasning, især når de fulde spilletider frigives.
 
 Ved importen var 20 af de 25 manuelle datoer bekræftet. De fem øvrige ligger i [karantæne](overrides/unverified-2027.json) og læses aldrig af synkroniseringen. Den aktive fil er derfor oprindeligt tom. Under 40 profiler eller 20 daterede koncerter udløser også stop. Der er ingen garanti for registrering af aflysninger, der alene meddeles i nyheder eller fritekst. Kildens markering af nye navne indgår ikke i ID eller navn. Nye navne kan findes via firstSeen og versionshistorikken.
+
+## NorthSide og Tinderbox 2027
+
+[NorthSide JSON](https://raw.githubusercontent.com/Jaisper/RoskildeProgram/main/data/2027/northside/lineup.json) · [Tinderbox JSON](https://raw.githubusercontent.com/Jaisper/RoskildeProgram/main/data/2027/tinderbox/lineup.json)
+
+Begge bruger samme schema. Workflowet northside.yml kører to uafhængige jobs dagligt 05.37 UTC. Lokalt køres node src/festivals.mjs med argumentet northside eller tinderbox. Kun den aktuelle fil pr. festival publiceres. Git bevarer versionshistorik.
+
+[NorthSide](https://www.northside.dk/da/artists) bruger Nuxt-profilens heroTitle og heroSubtitle. [Tinderbox](https://www.tinderbox.dk/artister/) bruger profilens h1, single-artist__info og oversigtens Magicbox-sektion. Profilstien giver ID med understregning normaliseret til bindestreg. Korte beskrivelser kommer fra profilens indledning. Der søges ikke efter koncertoplysninger i brødtekst.
+
+Disse to adaptere understøtter foreløbig én koncert pr. profil og kun Magicbox som kendt scene. Flere dage i et felt stopper publiceringen. Manglende observationer bevares, og ændrede URL'er skal kontrolleres manuelt. Festivalernes endelige tidsplaner kan kræve nye felter i parseren.

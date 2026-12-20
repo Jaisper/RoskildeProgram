@@ -51,6 +51,16 @@ function fetchText(url) {
   return s.slice(0,-3)
 }
 
+export function magicbox(list) {
+  const links=new Set()
+  let active=false
+  for (const n of list) {
+    if (/^h[12]$/.test(n.tagName)) active=clean(content(n)).toLowerCase()==='magicbox'
+    if (active && n.tagName==='a') links.add(attr(n,'href'))
+  }
+  return links
+}
+
 export async function sync(festival) {
   assert(['northside','tinderbox'].includes(festival))
   const ns=festival==='northside'
@@ -72,11 +82,18 @@ export async function sync(festival) {
   }
   const list=await get(source)
   assert(list.some(n=>['p','h1'].includes(n.tagName)&&content(n).includes('2027')),'År mangler')
+  const stageLinks=ns?new Set():magicbox(list)
+  const magic=new Set()
   const links=new Map()
   for(const n of list.filter(n=>n.tagName==='a'&&attr(n,'href'))) {
     const u=new URL(attr(n,'href'),source)
-    const m=u.pathname.match(ns?/^\/da\/acts\/([a-z0-9-]+)\/?$/:/^\/artister\/([a-z0-9-]+)\/?$/)
-    if(u.origin===origin&&m) links.set(m[1],origin+u.pathname)
+    const m=u.pathname.match(ns?/^\/da\/acts\/([a-z0-9_-]+)\/?$/:/^\/artister\/([a-z0-9_-]+)\/?$/)
+    if(u.origin===origin&&m) {
+      const key=m[1].replaceAll('_','-')
+      assert(!links.has(key)||links.get(key)===origin+u.pathname)
+      if(stageLinks.has(attr(n,"href"))) magic.add(key)
+      links.set(key,origin+u.pathname)
+    }
   }
   console.log('Profiler',links.size)
   assert(links.size>=(ns?27:24)&&links.size>=data.artists.length*.8)
@@ -85,7 +102,7 @@ export async function sync(festival) {
   assert(data.artists.filter(a=>!links.has(a.id)).length<=artists.size*.2)
   for(const [id,url] of links) {
     const profile=await get(url)
-    const {name,subtitle,description}=(ns?north:tinder)(profile,id)
+    const {name,subtitle,description}=(ns?north:tinder)(profile,new URL(url).pathname.split("/").filter(Boolean).at(-1))
     console.log(id,JSON.stringify(subtitle))
     assert(clean(name)&&clean(name).length<180,id)
     const artist={id,name:clean(name)}
@@ -95,6 +112,10 @@ export async function sync(festival) {
     const previous=shows.get(key)
     const show={id:key,artistId:id,status:'announced',firstSeen:today,url,...previous,...schedule(subtitle)}
     if(show.start&&show.status!=='cancelled') show.status='scheduled'
+    if(!ns && (magic.has(id)||/\bmagicbox\b/i.test(subtitle))) {
+      show.stageId='magicbox'
+      if(!data.stages.some(s=>s.id==='magicbox')) data.stages.push({id:'magicbox',name:'Magicbox',order:1})
+    }
     shows.set(key,show)
   }
   const sorted=m=>[...m.values()].sort((a,b)=>a.id.localeCompare(b.id,'en'))
@@ -103,7 +124,9 @@ export async function sync(festival) {
   assert(check(data),JSON.stringify(check.errors))
   assert(data.performances.every(p=>artists.has(p.artistId)&&(!p.day||keys.includes(p.day))))
   assert(new Set(data.artists.map(a=>a.name.toLowerCase())).size===artists.size)
-  assert(data.performances.some(p=>p.day),'Ingen spilledage')
+  assert(data.performances.filter(p=>links.has(p.artistId)&&p.day).length>=(ns?25:2),'Manglende spilledage')
+  assert(data.performances.every(p=>!p.stageId||data.stages.some(s=>s.id===p.stageId)))
+  if(!ns) assert(data.performances.filter(p=>p.stageId==='magicbox').length>=5,'Kontrollér Magicbox')
   mkdirSync(dir,{recursive:true})
   writeFileSync(path+'.tmp',JSON.stringify(data,null,2)+'\n')
   renameSync(path+'.tmp',path)
