@@ -8,12 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          curl -fsS https://heartlandfestival.dk/robots.txt
-          curl -fsS https://heartlandfestival.dk/program/ -o /tmp/program
-          python - <<'PY'
-          import re
-          s=open('/tmp/program').read()
-          print('Bytes',len(s))
-          for m in list(re.finditer(r'Jennifer Lopez|wp-json|<script[^>]+src=|Massive Attack',s,re.I))[:30]:
-              print(s[max(0,m.start()-150):m.start()+350])
-          PY
+          curl -fsS https://embeds.appmiral.com/robots.txt || true
+          curl -fsS https://embeds.appmiral.com/vEtTzAqPrD/launch-da.js -o /tmp/embed
+          head -c 18000 /tmp/embed
+          echo
+          curl -fsS https://heartlandfestival.dk/sitemap_index.xml
